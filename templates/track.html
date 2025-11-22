@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Track Applications</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        .header {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #333;
+        }
+
+        .header a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .applications {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f9fafb;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .decision-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .decision-conditional {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .decision-denied {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .decision-pending {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>📊 Track Loan Applications</h1>
+        <a href="/">← New Application</a>
+    </div>
+
+    <div class="applications">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Applicant</th>
+                    <th>Loan Type</th>
+                    <th>Amount</th>
+                    <th>Credit Score</th>
+                    <th>DTI Ratio</th>
+                    <th>Interest Rate</th>
+                    <th>Decision</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if applications %}
+                {% for app in applications %}
+                <tr>
+                    <td><strong>{{ app.id }}</strong></td>
+                    <td>{{ app.applicant_name }}</td>
+                    <td>{{ app.loan_type }}</td>
+                    <td>${{ "{:,.0f}".format(app.loan_amount) }}</td>
+                    <td>{{ app.credit_score }}</td>
+                    <td>{{ "{:.1%}".format(app.dti_ratio) if app.dti_ratio else 'N/A' }}</td>
+                    <td>{{ "%.2f"|format(app.interest_rate) }}%</td>
+                    <td>
+                        <span class="badge decision-{{ app.decision.lower().replace(' ', '-') }}">
+                            {{ app.decision }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="8" style="text-align:center; padding:40px; color:#999;">
+                        No applications found. <a href="/" style="color:#667eea;">Submit your first application</a>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

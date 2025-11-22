@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header a {
+            color: #fff;
+            text-decoration: none;
+            opacity: 0.9;
+            margin-left: 20px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: #667eea;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        #result {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .decision-approved {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .decision-conditional {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .decision-denied {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💳 Loan Application</h1>
+            <p>Fast, automated loan processing</p>
+            <a href="/track">Track Applications →</a>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-bottom:20px;">Apply for a Loan</h2>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="applicantName" value="John Smith">
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Loan Type</label>
+                    <select id="loanType">
+                        <option value="Personal">Personal Loan</option>
+                        <option value="Auto">Auto Loan</option>
+                        <option value="Mortgage">Mortgage</option>
+                        <option value="Business">Business Loan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Loan Amount ($)</label>
+                    <input type="number" id="loanAmount" value="15000">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Annual Income ($)</label>
+                    <input type="number" id="annualIncome" value="60000">
+                </div>
+
+                <div class="form-group">
+                    <label>Monthly Debt Payments ($)</label>
+                    <input type="number" id="monthlyDebt" value="800">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group"> <label>Years of Credit History</label>
+                    <input type="number" id="creditHistory" value="7" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Late Payments (Last 2 Years)</label>
+                    <input type="number" id="latePayments" value="0" min="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Employment Status</label>
+                <select id="employmentStatus">
+                    <option value="Employed">Employed</option>
+                    <option value="Self-Employed">Self-Employed</option>
+                    <option value="Unemployed">Unemployed</option>
+                    <option value="Retired">Retired</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="submitApplication()">Submit Application</button>
+
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        async function submitApplication() {
+            const data = {
+                applicant_name: document.getElementById('applicantName').value,
+                loan_type: document.getElementById('loanType').value,
+                loan_amount: document.getElementById('loanAmount').value,
+                annual_income: document.getElementById('annualIncome').value,
+                monthly_debt: document.getElementById('monthlyDebt').value,
+                credit_history_years: document.getElementById('creditHistory').value,
+                late_payments: document.getElementById('latePayments').value,
+                employment_status: document.getElementById('employmentStatus').value
+            };
+
+            try {
+                const response = await fetch('/api/submit_application', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+                const resultDiv = document.getElementById('result');
+
+                if (result.success) {
+                    let decisionClass = 'decision-denied';
+                    if (result.decision === 'Approved') decisionClass = 'decision-approved';
+                    if (result.decision === 'Conditionally Approved') decisionClass = 'decision-conditional';
+
+                    let conditionsHtml = '';
+                    if (result.conditions && result.conditions.length > 0) {
+                        conditionsHtml = '<ul>' + result.conditions.map(c => `<li>${c}</li>`).join('') + '</ul>';
+                    }
+
+                    resultDiv.innerHTML = `
+                <div class="${decisionClass}">
+                    <h3>${result.decision}</h3>
+                    <p><strong>Application ID:</strong> ${result.application_id}</p>
+                    <p><strong>Credit Score:</strong> ${result.credit_score}</p>
+                    <p><strong>Interest Rate:</strong> ${result.interest_rate}%</p>
+                    <p><strong>Risk Level:</strong> ${result.risk_level}</p>
+                    ${conditionsHtml}
+                    <br>
+                    <a href="/track" style="color:#667eea; font-weight:600;">View All Applications →</a>
+                </div>
+            `;
+                } else {
+                    resultDiv.innerHTML = `<div class="decision-denied"><strong>Error:</strong> ${result.error}</div>`;
+                }
+
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                alert('Error submitting application');
+                console.error(error);
+            }
+        }
+    </script>
+</body>
+
+</html>
