@@ -1,6 +1,7 @@
 # Finance Loan Application Processing Agent
 
 ## Problem Statement
+
 **Loan Application Processing**
 
 Manual loan processing is slow, inconsistent, and prone to human bias. Applicants wait days or weeks for decisions. Banks struggle with fraud detection, document verification, and credit risk assessment. High operational costs and missed opportunities.
